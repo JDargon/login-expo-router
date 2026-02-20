@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { View, Text, TextInput, Pressable } from "react-native";
 import { Redirect } from "expo-router";
-import { AppContextProvider, useAppContext } from "../context/AppContextProvider";
+import { useAppContext } from "../../context/AppContextProvider";
 
 export default function LoginScreen() {
   const [nick, setNick] = useState("");

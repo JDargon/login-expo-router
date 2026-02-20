@@ -1,6 +1,6 @@
 import { View, Text, Pressable } from "react-native";
 import { Redirect } from "expo-router";
-import { useAppContext } from "./context/AppContextProvider";
+import { useAppContext } from "../context/AppContextProvider";
 
 export default function HomeScreen() {
   const { user, logout } = useAppContext();
