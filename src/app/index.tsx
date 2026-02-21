@@ -1,28 +1,45 @@
+import React from "react";
 import { View, Text, Pressable } from "react-native";
 import { Redirect } from "expo-router";
 import { useAppContext } from "../context/AppContextProvider";
 
 export default function HomeScreen() {
-  const { user, logout } = useAppContext();
+  const { user, users, ready, logout } = useAppContext();
 
-  // Si no hay usuario → manda a login (sin usar router)
+  if (!ready) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <Text>Cargando...</Text>
+      </View>
+    );
+  }
+
+  // Si no hay sesión → login
   if (!user) return <Redirect href="/login" />;
 
   return (
-    <View style={{ flex: 1, padding: 20, justifyContent: "center", gap: 15 }}>
-      <Text style={{ fontSize: 22 }}>Bienvenido {user}</Text>
+    <View style={{ flex: 1, padding: 20, gap: 12 }}>
+      <Text style={{ fontSize: 22, fontWeight: "600" }}>Bienvenido, {user.nick}</Text>
 
       <Pressable
         onPress={logout}
-        style={{
-          borderWidth: 1,
-          borderRadius: 8,
-          padding: 12,
-          alignItems: "center",
-        }}
+        style={{ backgroundColor: "#111", padding: 12, borderRadius: 10, alignItems: "center", width: 140 }}
       >
-        <Text>Logout</Text>
+        <Text style={{ color: "white", fontWeight: "600" }}>Logout</Text>
       </Pressable>
+
+      <View style={{ marginTop: 20, gap: 6 }}>
+        <Text style={{ fontWeight: "700" }}>Usuarios registrados:</Text>
+        {users.length === 0 ? (
+          <Text style={{ color: "#666" }}>Aún no hay usuarios.</Text>
+        ) : (
+          users.map((u) => (
+            <Text key={u.nick} style={{ color: "#333" }}>
+              • {u.nick}
+            </Text>
+          ))
+        )}
+      </View>
     </View>
   );
 }
